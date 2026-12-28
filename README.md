@@ -50,6 +50,21 @@ library, Chipmunk, and get the same settings here.
 [fixed it](https://github.com/kivy/kivent/pull/331). With the fix, which is
 merged now, KivEnt gets 3,914 bullets instead of 1,719. pygame still wins!
 
+### Bonus round: the comeback
+
+Real games don't throw their bullets away. They hide them, and fire the same ones
+again. So here is round 4 once more, but everyone may **reuse** their bullets:
+
+![KivEnt wins with reused bullets](media/comeback.gif)
+
+| Most bullets at 60 FPS | KivEnt | pygame | pygame GPU |
+|---|--:|--:|--:|
+| New bullets in every frame | 1,719 | 15,322 | **29,986** 🏆 |
+| The same bullets, fired again | **69,792** 🏆 | 17,448 | 40,610 |
+
+The KivEnt documentation shows
+[how to do it in your game](https://kengoon.github.io/kivent/guides/fast_python/).
+
 ## Try it yourself
 
 You need Python 3.11 to 3.14.
@@ -82,8 +97,8 @@ python pygame_side.py physics 5000 gpu
 ```
 
 Each one prints how many milliseconds a frame took. **Below 16.67 means 60 FPS
-or more.** The rounds are called `sprites`, `physics`, `particles`, `bullets`
-and `game`.
+or more.** The rounds are called `sprites`, `physics`, `particles`, `bullets`,
+`game` and `reuse`, which is the bonus round.
 
 Run the whole fight, and draw the charts:
 
@@ -103,7 +118,7 @@ and plug in your laptop: saving power makes everything slower.
 | `pygame_side.py` | All rounds in pygame |
 | `common.py` | What both share: the window, the places, and the clock |
 | `run.py` | Searches for the most things at 60 FPS |
-| `chart.py` | Draws the two charts and their animations |
+| `chart.py` | Draws the charts and their animations |
 | `record.py` | Records the side by side GIFs |
 | `results/results.json` | Every measurement we made |
 

@@ -60,6 +60,7 @@ FIRE = ['scale', 'color', 'particles', 'emitters', 'particle_renderer']
 NEEDED = {
     'sprites': ['position', 'renderer'],
     'bullets': ['position', 'renderer'],
+    'reuse': ['position', 'renderer'],
     'physics': BALLS,
     'particles': ['position', 'rotate'] + FIRE,
     'game': ['position', 'rotate', 'background', 'cymunk_physics',
@@ -94,7 +95,7 @@ def make_kv(scene, count):
 
 class Mover:
     """A thing that flies. It remembers its position in KivEnt."""
-    __slots__ = 'place', 'vx', 'vy', 'number'
+    __slots__ = 'place', 'look', 'vx', 'vy', 'number'
 
 
 class Game(Widget):
@@ -112,7 +113,7 @@ class Game(Widget):
         Clock.unschedule(self.world.update)  # We call it ourselves.
         Clock.schedule_once(self.go, .5)
 
-    # The five scenes
+    # The scenes
 
     def make_sprites(self):
         self.movers = [self.add_mover(*place) for place in places(COUNT)]
@@ -128,6 +129,20 @@ class Game(Widget):
                 self.world.remove_entity(mover.number)
             self.movers = [self.add_mover(*place) for place in starts]
         self.jobs = [new_bullets, self.move]
+
+    def make_reuse(self):
+        """Like bullets, but the old ones are fired again from the start."""
+        starts = places(COUNT)
+        self.movers = [self.add_mover(*place) for place in starts]
+
+        def fire_again():
+            for mover in self.movers:  # Hide the old bullets
+                mover.look.render = False
+            for mover, (x, y, vx, vy) in zip(self.movers, starts):
+                mover.place.pos = x, y
+                mover.vx, mover.vy = vx, vy
+                mover.look.render = True
+        self.jobs = [fire_again, self.move]
 
     def make_physics(self):
         physics = self.world.system_manager['cymunk_physics']
@@ -187,7 +202,8 @@ class Game(Widget):
             {'position': (x, y),
              'renderer': {'texture': 'rock', 'size': (32, 32)}},
             ['position', 'renderer'])
-        mover.place = self.world.entities[mover.number].position
+        entity = self.world.entities[mover.number]
+        mover.place, mover.look = entity.position, entity.renderer
         return mover
 
     def move(self):

@@ -1,6 +1,6 @@
 """Draw results/results.json: how many things fit, and how long a frame takes.
 
-It makes chart.png, chart.gif, time.png and time.gif in the folder media.
+It makes a picture and an animation of chart, time and comeback in media.
 """
 import json
 from pathlib import Path
@@ -17,6 +17,8 @@ ROUNDS = {
     'bullets': ('Round 4: bullet storm', 'bullets made and removed every frame'),
     'game': ('Final: all together',
              'balls, plus as many particles, on a background of 2,000 tiles')}
+COMEBACK = {'reuse': ('Bonus round: the comeback',
+                      'the same bullets, fired again in every frame')}
 THINGS = {'sprites': 'moving sprites', 'physics': 'bouncing balls',
           'particles': 'particles', 'bullets': 'new bullets in every frame',
           'game': 'balls and as many particles'}
@@ -59,7 +61,7 @@ def picture(rounds, progress):
         x += 110
     for number, (scene, engines) in enumerate(rounds.items()):
         y = TOP + PANEL * number
-        title, what = ROUNDS[scene]
+        title, what = {**ROUNDS, **COMEBACK}[scene]
         draw.line([28 * S, (y + 6) * S, (WIDTH - 28) * S, (y + 6) * S],
                   LINE, S)
         write(28, y + 26, title, MIDDLE)
@@ -164,9 +166,8 @@ def save(name, frames, times):
                   optimize=True)
 
 
-def main():
-    rounds = json.loads(
-        (HERE / 'results' / 'results.json').read_text())['rounds']
+def race(rounds):
+    """One round after the other, and all bars grow until their limit."""
     frames, times = [], []
     steps = 22
     for number in range(len(rounds)):
@@ -176,7 +177,15 @@ def main():
             frames.append(picture(rounds, progress))
             times.append(60 if step < steps else 900)
     times[-1] = 5000
-    save('chart', frames, times)
+    return frames, times
+
+
+def main():
+    results = json.loads(
+        (HERE / 'results' / 'results.json').read_text())['rounds']
+    rounds = {scene: results[scene] for scene in ROUNDS}
+    save('chart', *race(rounds))
+    save('comeback', *race({scene: results[scene] for scene in COMEBACK}))
 
     # A race in slow motion: 4 pictures for every millisecond
     most = max(engine['measured'][same_count(engines)]

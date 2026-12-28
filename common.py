@@ -9,7 +9,7 @@ W, H = 1280, 720
 DT = 1 / 60
 RADIUS = 2  # of a ball
 LIFE = 2.0  # Seconds that a particle lives
-SCENES = ('sprites', 'physics', 'particles', 'bullets', 'game')
+SCENES = ('sprites', 'physics', 'particles', 'bullets', 'game', 'reuse')
 
 
 def places(count):

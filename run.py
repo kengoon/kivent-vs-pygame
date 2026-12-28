@@ -23,7 +23,7 @@ ENGINES = {
     'pygame': ['pygame_side.py'],
     'pygame GPU': ['pygame_side.py', 'gpu']}
 START = {'sprites': 16000, 'physics': 4000, 'particles': 8000,
-         'bullets': 1000, 'game': 4000}
+         'bullets': 1000, 'game': 4000, 'reuse': 16000}
 MOST = {'physics': 41000, 'game': 41000}  # More balls don't fit
 
 

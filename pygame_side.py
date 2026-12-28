@@ -55,7 +55,7 @@ def ready(picture):
     return picture
 
 
-# The five scenes
+# The scenes
 
 def make_sprites():
     global things
@@ -85,6 +85,18 @@ def make_bullets():
     def new_bullets():
         things[:] = [Thing(*place) for place in starts]
     updates.append(new_bullets)
+    make_sprites()
+
+
+def make_reuse():
+    """Like bullets, but the old ones are fired again from the start."""
+    starts = places(COUNT)
+
+    def fire_again():
+        for thing, (x, y, vx, vy) in zip(things, starts):
+            thing.x, thing.y = x, y
+            thing.vx, thing.vy = vx, vy
+    updates.append(fire_again)
     make_sprites()
 
 
