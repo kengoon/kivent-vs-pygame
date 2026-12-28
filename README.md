@@ -6,7 +6,8 @@ Two Python game engines get into a ring. One question decides every round:
 
 ![The results, as an animated chart](media/chart.gif)
 
-📖 **The story behind it:** an article on Medium, coming very soon
+📖 **The story behind it:** [Python Is Too Slow for Games? I Put 125,000 Sprites on
+Screen at 60 FPS](https://medium.com/@akubuekenechukwu/python-is-too-slow-for-games-i-put-125-000-sprites-on-screen-at-60-fps-923dbe0baec4)
 
 🎮 **Learn KivEnt:** [the KivEnt documentation](https://kengoon.github.io/kivent/)
 
