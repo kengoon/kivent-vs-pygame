@@ -32,6 +32,11 @@ Two Python game engines get into a ring. One question decides every round:
 | **Round 4: bullet storm**<br>bullets made and removed every frame | 1,719 | 15,322 | **29,986** 🏆 |
 | **Final: all together**<br>balls, plus as many particles, on a background of 2,000 tiles | **31,314** 🏆 | 9,935 | 9,514 |
 
+And how long does one frame take, when everyone gets the same number of things?
+Here shorter is better. Behind the dashed line, a game has less than 60 FPS:
+
+![How long one frame takes, as an animated chart](media/time.gif)
+
 ![30,000 balls in both engines](media/physics.gif)
 
 ![Balls, particles and a background in both engines](media/game.gif)
@@ -80,7 +85,7 @@ Each one prints how many milliseconds a frame took. **Below 16.67 means 60 FPS
 or more.** The rounds are called `sprites`, `physics`, `particles`, `bullets`
 and `game`.
 
-Run the whole fight, and draw the chart:
+Run the whole fight, and draw the charts:
 
 ```bash
 python run.py
@@ -98,7 +103,7 @@ and plug in your laptop: saving power makes everything slower.
 | `pygame_side.py` | All rounds in pygame |
 | `common.py` | What both share: the window, the places, and the clock |
 | `run.py` | Searches for the most things at 60 FPS |
-| `chart.py` | Draws the chart and its animation |
+| `chart.py` | Draws the two charts and their animations |
 | `record.py` | Records the side by side GIFs |
 | `results/results.json` | Every measurement we made |
 
