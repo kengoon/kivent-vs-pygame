@@ -62,6 +62,11 @@ again. So here is round 4 once more, but everyone may **reuse** their bullets:
 | New bullets in every frame | 1,719 | 15,322 | **29,986** 🏆 |
 | The same bullets, fired again | **69,792** 🏆 | 17,448 | 40,610 |
 
+And this is how long one frame takes with 32,000 reused bullets. Shorter is
+better:
+
+![KivEnt needs the shortest time with reused bullets](media/comeback_time.gif)
+
 The KivEnt documentation shows
 [how to do it in your game](https://kengoon.github.io/kivent/guides/fast_python/).
 

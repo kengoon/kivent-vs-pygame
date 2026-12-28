@@ -1,6 +1,7 @@
 """Draw results/results.json: how many things fit, and how long a frame takes.
 
-It makes a picture and an animation of chart, time and comeback in media.
+It makes pictures and animations in the folder media: chart, time, comeback
+and comeback_time.
 """
 import json
 from pathlib import Path
@@ -21,7 +22,8 @@ COMEBACK = {'reuse': ('Bonus round: the comeback',
                       'the same bullets, fired again in every frame')}
 THINGS = {'sprites': 'moving sprites', 'physics': 'bouncing balls',
           'particles': 'particles', 'bullets': 'new bullets in every frame',
-          'game': 'balls and as many particles'}
+          'game': 'balls and as many particles',
+          'reuse': 'reused bullets'}
 S = 2  # Draw everything twice as big, for sharp letters
 WIDTH, LEFT, RIGHT, TOP, PANEL = 1000, 150, 110, 104, 132
 
@@ -120,7 +122,7 @@ def time_picture(rounds, now):
     for number, (scene, engines) in enumerate(rounds.items()):
         y = TOP + PANEL * number
         count = same_count(engines)
-        title = ROUNDS[scene][0]
+        title = {**ROUNDS, **COMEBACK}[scene][0]
         draw.line([28 * S, (y + 6) * S, (WIDTH - 28) * S, (y + 6) * S],
                   LINE, S)
         write(28, y + 26, title, MIDDLE)
@@ -180,19 +182,24 @@ def race(rounds):
     return frames, times
 
 
+def slow_motion(rounds):
+    """All bars start together: 4 pictures for every millisecond."""
+    most = max(engine['measured'][same_count(engines)]
+               for engines in rounds.values() for engine in engines.values())
+    steps = int(most * 4) + 2
+    frames = [time_picture(rounds, step / 4) for step in range(steps)]
+    return frames, [60] * (steps - 1) + [5000]
+
+
 def main():
     results = json.loads(
         (HERE / 'results' / 'results.json').read_text())['rounds']
     rounds = {scene: results[scene] for scene in ROUNDS}
     save('chart', *race(rounds))
-    save('comeback', *race({scene: results[scene] for scene in COMEBACK}))
-
-    # A race in slow motion: 4 pictures for every millisecond
-    most = max(engine['measured'][same_count(engines)]
-               for engines in rounds.values() for engine in engines.values())
-    steps = int(most * 4) + 2
-    frames = [time_picture(rounds, step / 4) for step in range(steps)]
-    save('time', frames, [60] * (steps - 1) + [5000])
+    save('time', *slow_motion(rounds))
+    comeback = {scene: results[scene] for scene in COMEBACK}
+    save('comeback', *race(comeback))
+    save('comeback_time', *slow_motion(comeback))
 
 
 if __name__ == '__main__':
